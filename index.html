@@ -6,9 +6,40 @@
   <title>BoomPay</title>
   <meta name="description" content="boompay.autos is an alias for BoomPay.">
   <link rel="canonical" href="https://boompay.ca/">
-  <meta http-equiv="refresh" content="0; url=https://boompay.ca/">
+  <meta http-equiv="refresh" content="1; url=https://boompay.ca/">
   <link rel="stylesheet" href="/assets/style.css">
-  <script>location.replace('https://boompay.ca/');</script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://boompay.ca/"></noscript>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-75DKEJE55K"></script>
+  <script>
+    // Give both tags a brief window, even if one is blocked.
+    setTimeout(() => location.replace('https://boompay.ca/'), 500);
+    (() => {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-75DKEJE55K', {
+        page_location: location.origin + location.pathname,
+        page_referrer: document.referrer.split(/[?#]/)[0]
+      });
+
+      const sdk = document.createElement('script');
+      sdk.async = true;
+      sdk.src = 'https://e.boompay.autos/static/array.js';
+      sdk.onload = () => {
+        window.posthog.init('phc_q5bnhXdE69STKRkJsHXZHKsBxifud6v7zYyj46EFPked', {
+          api_host: 'https://e.boompay.autos',
+          ui_host: 'https://posthog.a250.ca',
+          person_profiles: 'identified_only',
+          autocapture: false,
+          disable_session_recording: true,
+          mask_all_text: true,
+          mask_personal_data_properties: true,
+          request_batching: false
+        });
+      };
+      document.head.appendChild(sdk);
+    })();
+  </script>
 </head>
 <body>
   <main>
